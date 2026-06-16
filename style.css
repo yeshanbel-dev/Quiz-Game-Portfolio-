@@ -1,0 +1,168 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f4f4f9;
+}
+
+.quiz-card{
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(3, 1, 1, 0.2);
+}
+
+/* Clean layout for the start screen container */
+#start-screen {
+    display: flex;
+     flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center; 
+}
+
+/* Elevating the title typography */
+#start-screen h1 {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #333333;           
+    margin-bottom: 30px;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+}
+
+/* Transforming the start button into a modern UI element */
+#start-btn {
+    background-color: #FF527B;  
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 14px 36px;
+    border: none;
+    border-radius: 50px;     
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 82, 123, 0.3); 
+    transition: all 0.3s ease;  
+}
+
+/* Adding a responsive hover effect */
+#start-btn:hover {
+    background-color: #e03b62; 
+    transform: translateY(-2px); 
+}
+
+/* Pushes down slightly when clicked */
+#start-btn:active {
+    transform: translateY(1px); 
+}
+
+.quiz-status{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 20px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #555;
+}
+#end-screen{
+    text-align: center;
+    padding: 100px;
+    border-radius: 15px;
+    background-color: #ffffff;
+    
+}
+#end-screen h1{
+    color: #28A745;
+    margin-bottom: 10px;
+}
+#restart-btn{
+    font-family: inherit;
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    border: 0;
+    color: white;
+    border-radius: 50px;
+    background-color: rgb(173, 54, 148);
+    margin-top: 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+#restart-btn:hover{
+transform: translateY(-2px);
+background-color:rgb(121, 26, 100) ;
+color: white;
+}
+#restart-btn:active{
+    transform: translateY(1px);
+}
+ .answers-container{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+} 
+
+.answer-btn{
+background-color: #f7f2e8; 
+    color: #333; 
+    border: 1px solid #e1dacb; 
+    padding: 15px; 
+    text-align: left;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s ease;
+}
+.answer-btn:hover {
+    background-color: #c7bea9;
+}
+.hide {
+    display: none !important;
+}
+.progress-container {
+   background-color: #d1c5c5;
+    border-radius: 10px; 
+    height: 8px;
+    width: 100%;
+    margin-top: 30px;
+    overflow: hidden; */
+}
+#progress-bar{
+    background-color: #c24040; /* A nice professional green */
+    height: 100%;
+     width: 0%;
+    transition: width 0.3s ease;
+}
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+.nav-btn {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.nav-btn:hover {
+    background-color: #73a6ce;
+}
+.nav-btn:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
