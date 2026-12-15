@@ -17,11 +17,9 @@ const nextBtn = document.getElementById("next-btn");
 // 5 questions inside the array questions👇
 const questions =[
 
-        {
-        question: "What is the capital city of Ethiopia?",
-        answers: ["Dire Dawa", "Bahir Dar", "Hawassa", "Addis Ababa"],
-        correct : "Addis Ababa"
-
+    {    question: "In which country will the 2026 FIFA World Cup final match be played?",
+        answers: ["Canada", "Mexico", "United States", "France"],
+        correct : "United States"
     },
 
     {
@@ -113,6 +111,18 @@ progressBar.style.width = `${progressPercentage}%`;
     })
     
 
+
+if(currentQuestionIndex === questions.length - 1){
+        nextBtn.textContent = "Finish 🏁";
+        nextBtn.style.backgroundColor = "#32d157"; 
+    } else {
+        nextBtn.textContent = "Next";
+        nextBtn.style.backgroundColor = ""; // Hands styling control completely back to your CSS file!
+    }
+
+
+
+
 }
 
 
@@ -132,32 +142,54 @@ const nextButton =()=>{
         socoreValidator();
     }
 
-    if(currentQuestionIndex >= questions.length-1){
-    nextBtn.textContent ="Finish🏁"
-    nextBtn.style.backgroundColor ="#32d157"
-    }else{
-    nextBtn.textContent = "Next";
-    nextBtn.style.backgroundColor =""
-    }
+    // if(currentQuestionIndex >= questions.length-1){
+    // nextBtn.textContent ="Finish🏁"
+    // nextBtn.style.backgroundColor ="#32d157"
+    // nextBtn.addEventListener("mouseout", ()=>{
+    //     nextBtn.style.backgroundColor ="#32d157"
+    // })
+//     }else{
+//     nextBtn.textContent = "Next";
+//     nextBtn.style.backgroundColor =""
+//     }
 }
 
 const handlePreviousBtn = ()=>{
-    if(currentQuestionIndex > 0){
+    if(currentQuestionIndex >0){
         currentQuestionIndex--;
         showQuestions()
+    }  else{
+            currentQuestionIndex--;
+            showQuestions()
+            // nextBtn.textContent ="Next"
+            // nextBtn.style.backgroundColor = "#6c757d";
+            // nextBtn.addEventListener('mouseenter', () => {
+            // nextBtn.style.backgroundColor = '#73a6ce';})
+
+            // nextBtn.addEventListener('mouseout', () => {
+            // nextBtn.style.backgroundColor = '';
+
+            
+        
     }
+
+
+
+    
 }
 prevBtn.addEventListener("click", handlePreviousBtn);
 nextBtn.addEventListener("click", nextButton);
 
 const socoreValidator = ()=>{
     if (score <=2 ) {
-        h1EndScreen.innerText="Nice try!"
+        h1EndScreen.innerText="Nice try!!"
+        restartBtn.textContent ="Try again"
         h1EndScreen.style.color ='red';
         h1EndScreen.style.fontWeight = 900;
     } else {
         h1EndScreen.innerHTML ="Congratulations🎉";
-        h1EndScreen.style.color = "#32d157"
+        h1EndScreen.style.color = "#32d157";
+        restartBtn.textContent ="Play again"
     }
 }
 // If we wanna explore the question again we need to have a restart button that what this logic works!
@@ -172,7 +204,3 @@ restartBtn.addEventListener("click", ()=>{
     socoreText.textContent = `score: ${score}`;
     showQuestions()
 })
-
-
-
-
